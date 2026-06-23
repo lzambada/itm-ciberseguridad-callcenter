@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Center ITM - Ingeniería en Ciberseguridad</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M12 8v4"/>
+                        <path d="M12 16h.01"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>ITM Ciberseguridad</h1>
+                    <span>Call Center Asistencial Virtual</span>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-indicator">
+                    <span class="pulse-dot green"></span>
+                    <span id="header-connection-text">Sistemas Online</span>
+                </div>
+                <div class="status-time" id="current-time">13:54</div>
+            </div>
+        </header>
+
+        <!-- Contenedor Principal -->
+        <main class="main-content">
+            <!-- Columna Izquierda: Consola del Teléfono Virtual -->
+            <section class="console-panel">
+                <div class="glass-card phone-container">
+                    <div class="agent-profile">
+                        <div class="avatar-wrapper">
+                            <div class="avatar-ring"></div>
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Asesora Sofía Ramos" class="agent-avatar">
+                        </div>
+                        <div class="agent-info">
+                            <h2 class="agent-name">Lic. Sofía Ramos</h2>
+                            <p class="agent-title">Asesora de Admisiones</p>
+                            <span class="status-badge state-idle" id="phone-status-badge">DESCONECTADO</span>
+                        </div>
+                    </div>
+
+                    <!-- Visualizador de Ondas de Voz -->
+                    <div class="waveform-box">
+                        <div class="waveform-label" id="waveform-status-label">Llamada no iniciada</div>
+                        <div class="waveform-bars" id="waveform-container">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Temporizador y Controles Rápidos -->
+                    <div class="call-timer" id="call-timer">00:00</div>
+                    
+                    <div class="phone-actions">
+                        <button class="action-btn mute-btn" id="mute-btn" disabled title="Silenciar Micrófono">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-mic">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-mic-off hidden">
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                                <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/>
+                                <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </button>
+                        
+                        <button class="call-btn state-call" id="call-btn" title="Iniciar Asesoría Telefónica">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-phone">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-phone-off hidden">
+                                <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+                                <line x1="23" y1="1" x2="1" y2="23"/>
+                            </svg>
+                        </button>
+
+                        <button class="action-btn speaker-btn active" id="speaker-btn" title="Activar/Desactivar Voz de la Asistente">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-volume">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-volume-off hidden">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                <line x1="23" y1="9" x2="17" y2="15"/>
+                                <line x1="17" y1="9" x2="23" y2="15"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Dialer Pad (Conmutador DTMF) -->
+                    <div class="dialer-pad">
+                        <div class="dialer-header">CONMUTADOR DE INFORMACIÓN</div>
+                        <div class="dialer-grid">
+                            <button class="dial-num" data-key="1">
+                                <span class="num">1</span>
+                                <span class="lbl">Info General</span>
+                            </button>
+                            <button class="dial-num" data-key="2">
+                                <span class="num">2</span>
+                                <span class="lbl">Inscripción</span>
+                            </button>
+                            <button class="dial-num" data-key="3">
+                                <span class="num">3</span>
+                                <span class="lbl">Materias</span>
+                            </button>
+                            <button class="dial-num" data-key="4">
+                                <span class="num">4</span>
+                                <span class="lbl">Egreso</span>
+                            </button>
+                            <button class="dial-num" data-key="5">
+                                <span class="num">5</span>
+                                <span class="lbl">Costos/Becas</span>
+                            </button>
+                            <button class="dial-num" data-key="6">
+                                <span class="num">6</span>
+                                <span class="lbl">Contacto</span>
+                            </button>
+                            <button class="dial-num utility" data-key="7">
+                                <span class="num">7</span>
+                                <span class="lbl">-</span>
+                            </button>
+                            <button class="dial-num utility" data-key="8">
+                                <span class="num">8</span>
+                                <span class="lbl">-</span>
+                            </button>
+                            <button class="dial-num utility" data-key="9">
+                                <span class="num">9</span>
+                                <span class="lbl">-</span>
+                            </button>
+                            <button class="dial-num utility" data-key="*">
+                                <span class="num">*</span>
+                                <span class="lbl">-</span>
+                            </button>
+                            <button class="dial-num utility" data-key="0">
+                                <span class="num">0</span>
+                                <span class="lbl">-</span>
+                            </button>
+                            <button class="dial-num utility" data-key="#">
+                                <span class="num">#</span>
+                                <span class="lbl">-</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna Derecha: Dashboard y Chat -->
+            <section class="dashboard-panel">
+                <!-- Selector de Pestañas -->
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="chat-tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Transcripción del Conmutador
+                    </button>
+                    <button class="tab-btn" data-tab="plan-tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tab-icon">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Retícula y Plan de Estudios
+                    </button>
+                </div>
+
+                <!-- Contenido de Pestañas -->
+                <div class="tabs-content">
+                    <!-- Tab 1: Chat/Transcripción -->
+                    <div class="tab-pane active" id="chat-tab">
+                        <div class="glass-card chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <!-- Mensaje del Sistema Inicial -->
+                                <div class="system-message">
+                                    Presiona el botón verde de "Llamar" para iniciar la simulación telefónica con el agente de admisiones.
+                                </div>
+                            </div>
+                            
+                            <!-- Barra de Entrada del Chat -->
+                            <div class="chat-input-area">
+                                <div class="input-wrapper">
+                                    <input type="text" id="chat-input" placeholder="Haz clic en 'Llamar' para habilitar el teclado..." disabled autocomplete="off">
+                                    <button class="input-action-btn" id="voice-input-btn" disabled title="Hablar por micrófono">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-mic-input">
+                                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                            <line x1="12" y1="19" x2="12" y2="23"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <button class="send-btn" id="send-btn" disabled>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="22" y1="2" x2="11" y2="13"/>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Plan de Estudios / Retícula -->
+                    <div class="tab-pane" id="plan-tab">
+                        <div class="glass-card plan-container">
+                            <div class="plan-header-info">
+                                <div class="plan-badge">TecNM - Plan 2024</div>
+                                <h3>Ingeniería en Ciberseguridad</h3>
+                                <p>Clave del Plan: <strong>ICBS-2024-249</strong> | Total de Créditos: <strong>260</strong></p>
+                            </div>
+                            
+                            <div class="reticula-grid">
+                                <!-- Semestre 1 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">1° Semestre</div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-code">Calculo Dif.</span>
+                                        <span class="materia-name">Cálculo Diferencial</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-code">FCIB-101</span>
+                                        <span class="materia-name">Fundamentos de Ciberseguridad</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-name">Intro. Física para Ciberseguridad</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-social">
+                                        <span class="materia-name">Taller de Ética</span>
+                                        <span class="materia-credits">4 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-social">
+                                        <span class="materia-name">Comunicación Humana</span>
+                                        <span class="materia-credits">4 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 2 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">2° Semestre</div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-code">Calculo Int.</span>
+                                        <span class="materia-name">Cálculo Integral</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-name">Álgebra Lineal</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Estructuras de Datos</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Fundamentos de Redes</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Fundamentos de Seguridad en SO</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 3 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">3° Semestre</div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-name">Cálculo Vectorial</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Sistemas Operativos</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Administración de Redes</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Criptografía</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Desarrollo Web Seguro</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 4 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">4° Semestre</div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-name">Probabilidad y Estadística</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Análisis y Gestión de Riesgos</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Redes Inalámbricas y Móviles</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Servicios Seguros de Internet</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-social">
+                                        <span class="materia-name">Metodología de la Investigación</span>
+                                        <span class="materia-credits">4 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 5 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">5° Semestre</div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Análisis de Malware</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Auditoría de Seguridad</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Pruebas de Intrusión (Pentesting)</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">IA aplicada a Ciberseguridad</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-social">
+                                        <span class="materia-name">Aspectos Legales y Éticos</span>
+                                        <span class="materia-credits">4 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 6 a 8 (Materias de Especialidad) -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">6° - 8° Semestre</div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Ciberinteligencia</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Cómputo Forense</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-ciber">
+                                        <span class="materia-name">Tópicos Avanzados de Ciberseguridad</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-redes">
+                                        <span class="materia-name">Seguridad en la Nube</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-basica">
+                                        <span class="materia-name">Actividades Complementarias</span>
+                                        <span class="materia-credits">5 créditos</span>
+                                    </div>
+                                </div>
+
+                                <!-- Semestre 9 -->
+                                <div class="semestre-column">
+                                    <div class="semestre-title">9° Semestre</div>
+                                    <div class="materia-card tag-especial">
+                                        <span class="materia-code">RES-001</span>
+                                        <span class="materia-name font-bold">Residencia Profesional</span>
+                                        <span class="materia-credits">10 créditos</span>
+                                    </div>
+                                    <div class="materia-card tag-especial">
+                                        <span class="materia-name">Servicio Social</span>
+                                        <span class="materia-credits">10 créditos</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="plan-legend">
+                                <div class="legend-item"><span class="legend-dot tag-basica"></span> Matemáticas y Ciencias</div>
+                                <div class="legend-item"><span class="legend-dot tag-ciber"></span> Ciberseguridad Especializada</div>
+                                <div class="legend-item"><span class="legend-dot tag-redes"></span> Sistemas y Telecomunicaciones</div>
+                                <div class="legend-item"><span class="legend-dot tag-social"></span> Ética, Derecho y Ciencias Sociales</div>
+                                <div class="legend-item"><span class="legend-dot tag-especial"></span> Requisitos de Egreso</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script Principal -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
